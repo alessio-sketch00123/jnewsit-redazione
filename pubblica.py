@@ -176,7 +176,9 @@ if __name__ == "__main__":
     elif comando == "pubblica":
         sys.exit(pubblica())
     elif comando == "controlla":
-        account()
-        print(f"Collegamento a @{ACCOUNT} riuscito.")
+        utente = account()
+        print(f"Collegamento a @{ACCOUNT} riuscito. Ultimi post:")
+        for m in chiama("GET", f"{utente}/media?fields=caption,timestamp,media_type&limit=5").get("data", []):
+            print("-", m["timestamp"], m.get("media_type"), (m.get("caption") or "")[:70].replace("\n", " "))
     else:
         sys.exit(__doc__)
