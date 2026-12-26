@@ -1,0 +1,20 @@
+{
+ "id": "1226-5",
+ "quando": "2026-12-26T18:30:00+01:00",
+ "tipo": "post",
+ "immagini": [
+  "grafiche/1226-5.jpg"
+ ],
+ "didascalia": "Guglielmo Vicario ha chiuso 8 partite di campionato su 16 senza subire gol. Nessun portiere ha fatto meglio in Serie A.\n\nL'ultima è lo 0-3 in casa della Roma, con le parate su Dybala e Cristante.\n\nFonti: Corriere dello Sport e Sky Sport (dati Transfermarkt).\n\nQual è stata la sua parata più importante finora?\n\n#Juventus #Vicario #SerieA",
+ "fonti": [
+  [
+   "Corriere dello Sport",
+   "https://www.corrieredellosport.it/news/calcio/serie-a/juve/2026/12/25-153507336/fattore_vicario_per_la_juve_8_clean_sheet_e_ora_il_riscatto/"
+  ],
+  [
+   "Sky Sport, dati Transfermarkt",
+   "https://sport.sky.it/calcio/serie-a/portieri-top-5-europa-clean-sheet-classifica-2026-2027"
+  ]
+ ],
+ "approvazione": "automatica"
+}
