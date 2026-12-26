@@ -18,7 +18,7 @@ import urllib.error
 import urllib.request
 
 QUI = pathlib.Path(__file__).resolve().parent
-API = os.environ.get("IG_API", "https://graph.instagram.com/v25.0")
+API = os.environ.get("IG_API", "https://graph.facebook.com/v25.0")
 ACCOUNT = "jnewsit"
 RITARDO_MASSIMO = dt.timedelta(hours=3)   # oltre, la notizia è vecchia e non esce più
 MASSIMO_24_ORE = 25
@@ -57,10 +57,13 @@ def chiama(metodo, percorso, dati=None):
 
 
 def account():
-    io = chiama("GET", "me?fields=user_id,username")
-    if io.get("username") != ACCOUNT:
-        raise RuntimeError(f"la chiave appartiene a @{io.get('username')}, non a @{ACCOUNT}")
-    return io["user_id"]
+    # Chiave "Unified login" di Meta: appartiene al portfolio, che può contenere più account.
+    trovati = chiama("GET", "me/assigned_instagram_accounts?fields=id,username&limit=100").get("data", [])
+    for a in trovati:
+        if a.get("username") == ACCOUNT:
+            return a["id"]
+    nomi = ", ".join("@" + str(a.get("username")) for a in trovati) or "nessun account"
+    raise RuntimeError(f"la chiave non dà accesso a @{ACCOUNT}: vede {nomi}")
 
 
 def problema(p):
