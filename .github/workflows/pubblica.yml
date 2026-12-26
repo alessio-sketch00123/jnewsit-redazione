@@ -1,0 +1,53 @@
+name: Pubblica su Instagram
+on:
+  schedule:
+    - cron: "4,14,24,34,44,54 * * * *"
+  workflow_dispatch:
+    inputs:
+      solo_controllo:
+        description: Verifica il collegamento senza pubblicare
+        type: boolean
+        default: true
+permissions:
+  contents: write
+concurrency:
+  group: pubblica
+  cancel-in-progress: false
+jobs:
+  pubblica:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      IG_TOKEN: ${{ secrets.IG_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Controlla il collegamento
+        if: inputs.solo_controllo
+        run: |
+          test -n "$IG_TOKEN" || { echo "Manca la chiave IG_TOKEN nelle impostazioni."; exit 1; }
+          python3 pubblica.py controlla
+      - name: Prenota i post
+        id: prenota
+        if: ${{ !inputs.solo_controllo && env.IG_TOKEN != '' }}
+        run: |
+          python3 pubblica.py prenota
+          git config user.name "JNewsIT"
+          git config user.email "actions@users.noreply.github.com"
+          git add stato.json 2>/dev/null || true
+          if ! git diff --cached --quiet; then
+            git commit -m "Prenota i post"
+            git pull --rebase
+            git push
+          fi
+      - name: Pubblica
+        if: steps.prenota.outcome == 'success'
+        run: python3 pubblica.py pubblica
+      - name: Salva l'esito
+        if: always() && steps.prenota.outcome == 'success'
+        run: |
+          git add stato.json 2>/dev/null || true
+          if ! git diff --cached --quiet; then
+            git commit -m "Aggiorna lo stato dei post"
+            git pull --rebase
+            git push
+          fi

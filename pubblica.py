@@ -1,0 +1,179 @@
+#!/usr/bin/env python3
+"""Pubblica su Instagram i post in coda, al loro orario, con l'API ufficiale di Meta.
+
+python3 pubblica.py prenota    segna "in corso" i post da pubblicare ora
+python3 pubblica.py pubblica   pubblica i post prenotati
+python3 pubblica.py controlla  verifica solo che il collegamento funzioni
+
+La prenotazione si salva su GitHub prima di pubblicare: se qualcosa si interrompe
+a metà, il post resta "in corso" e non viene mai pubblicato due volte.
+"""
+import datetime as dt
+import json
+import os
+import pathlib
+import sys
+import time
+import urllib.error
+import urllib.request
+
+QUI = pathlib.Path(__file__).resolve().parent
+API = os.environ.get("IG_API", "https://graph.instagram.com/v25.0")
+ACCOUNT = "jnewsit"
+RITARDO_MASSIMO = dt.timedelta(hours=3)   # oltre, la notizia è vecchia e non esce più
+MASSIMO_24_ORE = 25
+MASSIMO_PER_GIRO = 2
+PAUSA = float(os.environ.get("IG_PAUSA", "10"))
+
+
+def leggi_stato():
+    f = QUI / "stato.json"
+    return json.loads(f.read_text(encoding="utf-8")) if f.exists() else {}
+
+
+def salva_stato(stato):
+    (QUI / "stato.json").write_text(json.dumps(stato, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+
+
+def adesso():
+    return dt.datetime.now(dt.timezone.utc)
+
+
+def chiama(metodo, percorso, dati=None):
+    r = urllib.request.Request(
+        f"{API}/{percorso}", method=metodo,
+        data=json.dumps(dati).encode() if dati is not None else None,
+        headers={"Content-Type": "application/json", "Authorization": f"Bearer {os.environ['IG_TOKEN']}"})
+    try:
+        with urllib.request.urlopen(r, timeout=60) as risposta:
+            return json.load(risposta)
+    except urllib.error.HTTPError as err:
+        corpo = err.read().decode("utf-8", "replace")
+        try:
+            corpo = json.loads(corpo)["error"]["message"]
+        except (ValueError, KeyError, TypeError):
+            corpo = corpo[:200]
+        raise RuntimeError(f"Instagram ha risposto {err.code}: {corpo}") from None
+
+
+def account():
+    io = chiama("GET", "me?fields=user_id,username")
+    if io.get("username") != ACCOUNT:
+        raise RuntimeError(f"la chiave appartiene a @{io.get('username')}, non a @{ACCOUNT}")
+    return io["user_id"]
+
+
+def problema(p):
+    """Restituisce il motivo per cui un post non può uscire, oppure None."""
+    if p.get("approvazione") not in ("automatica", "ok"):
+        return "manca l'approvazione"
+    if not p.get("fonti"):
+        return "manca la fonte"
+    if not 1 <= len(p["immagini"]) <= 10:
+        return "servono da 1 a 10 immagini"
+    if len(p["didascalia"]) > 2200:
+        return "didascalia troppo lunga"
+    for i in p["immagini"]:
+        f = (QUI / i).resolve()
+        if QUI not in f.parents or f.suffix != ".jpg" or not f.is_file():
+            return f"immagine non valida: {i}"
+    return None
+
+
+def prenota():
+    if (QUI / "FERMA").exists():
+        print("Pubblicazione ferma: c'è il file FERMA.")
+        return
+    stato, ora = leggi_stato(), adesso()
+    recenti = sum(v["stato"] in ("pubblicato", "in corso") and ora - dt.datetime.fromisoformat(v["quando"]) < dt.timedelta(days=1)
+                  for v in stato.values())
+    presi = 0
+    coda = [json.loads(f.read_text(encoding="utf-8")) for f in sorted((QUI / "coda").glob("*.json"))]
+    for p in sorted(coda, key=lambda p: dt.datetime.fromisoformat(p["quando"])):
+        quando = dt.datetime.fromisoformat(p["quando"])
+        if p["id"] in stato or quando > ora:
+            continue
+        if ora - quando > RITARDO_MASSIMO:
+            stato[p["id"]] = {"stato": "scaduto", "quando": ora.isoformat()}
+            print(p["id"], "scaduto")
+            continue
+        motivo = problema(p)
+        if motivo:
+            print(p["id"], "non esce:", motivo)
+            continue
+        if presi >= MASSIMO_PER_GIRO or recenti >= MASSIMO_24_ORE:
+            continue
+        stato[p["id"]] = {"stato": "in corso", "quando": ora.isoformat(), "giro": os.environ.get("GITHUB_RUN_ID", "locale")}
+        presi, recenti = presi + 1, recenti + 1
+        print(p["id"], "prenotato")
+    salva_stato(stato)
+
+
+def attendi(contenitore):
+    for _ in range(30):
+        s = chiama("GET", f"{contenitore}?fields=status_code").get("status_code")
+        if s == "FINISHED":
+            return
+        if s in ("ERROR", "EXPIRED"):
+            raise RuntimeError(f"Instagram non ha accettato la grafica ({s})")
+        time.sleep(PAUSA)
+    raise RuntimeError("Instagram non ha finito di elaborare la grafica in tempo")
+
+
+def pubblica_uno(utente, p):
+    base = f"https://raw.githubusercontent.com/{os.environ['GITHUB_REPOSITORY']}/{os.environ['GITHUB_SHA']}/"
+    url = [base + i for i in p["immagini"]]
+    if len(url) == 1:
+        dati = {"image_url": url[0], "caption": p["didascalia"]}
+        if p.get("tipo") == "storia":
+            dati = {"image_url": url[0], "media_type": "STORIES"}
+    else:
+        figli = []
+        for u in url:
+            figli.append(chiama("POST", f"{utente}/media", {"image_url": u, "is_carousel_item": True})["id"])
+        for f in figli:
+            attendi(f)
+        dati = {"media_type": "CAROUSEL", "children": ",".join(figli), "caption": p["didascalia"]}
+    contenitore = chiama("POST", f"{utente}/media", dati)["id"]
+    attendi(contenitore)
+    return chiama("POST", f"{utente}/media_publish", {"creation_id": contenitore})["id"]
+
+
+def pubblica():
+    stato, giro, errori = leggi_stato(), os.environ.get("GITHUB_RUN_ID", "locale"), 0
+    miei = [i for i, v in stato.items() if v["stato"] == "in corso" and v.get("giro") == giro]
+    if not miei:
+        print("Niente da pubblicare ora.")
+        return 0
+    try:
+        utente = account()
+    except Exception as err:
+        for i in miei:
+            stato[i].update(stato="errore", motivo=str(err))
+        salva_stato(stato)
+        print("Collegamento non riuscito:", err)
+        return 1
+    for i in miei:
+        p = json.loads((QUI / "coda" / f"{i}.json").read_text(encoding="utf-8"))
+        try:
+            stato[i].update(stato="pubblicato", media=pubblica_uno(utente, p), quando=adesso().isoformat())
+            print(i, "pubblicato")
+        except Exception as err:
+            stato[i].update(stato="errore", motivo=str(err))
+            errori += 1
+            print(i, "ERRORE:", err)
+        salva_stato(stato)
+    return 1 if errori else 0
+
+
+if __name__ == "__main__":
+    comando = sys.argv[1] if len(sys.argv) > 1 else ""
+    if comando == "prenota":
+        prenota()
+    elif comando == "pubblica":
+        sys.exit(pubblica())
+    elif comando == "controlla":
+        account()
+        print(f"Collegamento a @{ACCOUNT} riuscito.")
+    else:
+        sys.exit(__doc__)
