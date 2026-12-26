@@ -19,6 +19,7 @@ import urllib.request
 
 QUI = pathlib.Path(__file__).resolve().parent
 API = os.environ.get("IG_API", "https://graph.facebook.com/v25.0")
+CARICA = os.environ.get("IG_CARICA", "https://rupload.facebook.com/ig-api-upload/v25.0")
 ACCOUNT = "jnewsit"
 RITARDO_MASSIMO = dt.timedelta(hours=3)   # oltre, la notizia è vecchia e non esce più
 MASSIMO_24_ORE = 25
@@ -39,13 +40,9 @@ def adesso():
     return dt.datetime.now(dt.timezone.utc)
 
 
-def chiama(metodo, percorso, dati=None):
-    r = urllib.request.Request(
-        f"{API}/{percorso}", method=metodo,
-        data=json.dumps(dati).encode() if dati is not None else None,
-        headers={"Content-Type": "application/json", "Authorization": f"Bearer {os.environ['IG_TOKEN']}"})
+def invia(r, attesa=60):
     try:
-        with urllib.request.urlopen(r, timeout=60) as risposta:
+        with urllib.request.urlopen(r, timeout=attesa) as risposta:
             return json.load(risposta)
     except urllib.error.HTTPError as err:
         corpo = err.read().decode("utf-8", "replace")
@@ -54,6 +51,21 @@ def chiama(metodo, percorso, dati=None):
         except (ValueError, KeyError, TypeError):
             corpo = corpo[:200]
         raise RuntimeError(f"Instagram ha risposto {err.code}: {corpo}") from None
+
+
+def chiama(metodo, percorso, dati=None):
+    return invia(urllib.request.Request(
+        f"{API}/{percorso}", method=metodo,
+        data=json.dumps(dati).encode() if dati is not None else None,
+        headers={"Content-Type": "application/json", "Authorization": f"Bearer {os.environ['IG_TOKEN']}"}))
+
+
+def carica_video(contenitore, file):
+    video = file.read_bytes()
+    invia(urllib.request.Request(
+        f"{CARICA}/{contenitore}", method="POST", data=video,
+        headers={"Authorization": f"OAuth {os.environ['IG_TOKEN']}", "offset": "0", "file_size": str(len(video)),
+                 "Content-Type": "application/octet-stream"}), attesa=300)
 
 
 def account():
@@ -72,11 +84,17 @@ def problema(p):
         return "manca l'approvazione"
     if not p.get("fonti"):
         return "manca la fonte"
-    if not 1 <= len(p["immagini"]) <= 10:
+    if p.get("tipo") == "reel":
+        f = (QUI / p["video"]).resolve()
+        if QUI not in f.parents or f.suffix != ".mp4" or not f.is_file():
+            return f"video non valido: {p['video']}"
+        if len(p["immagini"]) != 1:
+            return "serve una copertina"
+    elif not 1 <= len(p["immagini"]) <= 10:
         return "servono da 1 a 10 immagini"
     if len(p["didascalia"]) > 2200:
         return "didascalia troppo lunga"
-    for i in p["immagini"]:
+    for i in p.get("immagini", []):
         f = (QUI / i).resolve()
         if QUI not in f.parents or f.suffix != ".jpg" or not f.is_file():
             return f"immagine non valida: {i}"
@@ -125,6 +143,13 @@ def attendi(contenitore):
 
 def pubblica_uno(utente, p):
     base = f"https://raw.githubusercontent.com/{os.environ['GITHUB_REPOSITORY']}/{os.environ['GITHUB_SHA']}/"
+    if p.get("tipo") == "reel":
+        contenitore = chiama("POST", f"{utente}/media", {
+            "media_type": "REELS", "upload_type": "resumable", "caption": p["didascalia"], "share_to_feed": True,
+            "cover_url": base + p["immagini"][0], "is_ai_generated": bool(p.get("ia"))})["id"]
+        carica_video(contenitore, QUI / p["video"])
+        attendi(contenitore)
+        return chiama("POST", f"{utente}/media_publish", {"creation_id": contenitore})["id"]
     url = [base + i for i in p["immagini"]]
     if len(url) == 1:
         dati = {"image_url": url[0], "caption": p["didascalia"]}
