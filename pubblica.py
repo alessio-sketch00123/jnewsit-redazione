@@ -47,7 +47,8 @@ def invia(r, attesa=60):
     except urllib.error.HTTPError as err:
         corpo = err.read().decode("utf-8", "replace")
         try:
-            corpo = json.loads(corpo)["error"]["message"]
+            e = json.loads(corpo)["error"]
+            corpo = f"{e['message']} (codice {e.get('code')}, sottocodice {e.get('error_subcode')}, {e.get('type')})"
         except (ValueError, KeyError, TypeError):
             corpo = corpo[:200]
         raise RuntimeError(f"Instagram ha risposto {err.code}: {corpo}") from None
