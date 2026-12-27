@@ -48,8 +48,9 @@
   "media": "17922648945545503"
  },
  "1227-6": {
-  "stato": "in corso",
+  "stato": "errore",
   "quando": "2026-12-27T13:34:06.318668+00:00",
-  "giro": "52116296229"
+  "giro": "52116296229",
+  "motivo": "Instagram ha risposto 400: API access blocked."
  }
 }
