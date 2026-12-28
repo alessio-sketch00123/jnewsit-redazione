@@ -11,12 +11,12 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: pubblica
+  group: ${{ inputs.solo_controllo && 'controllo' || 'pubblica' }}
   cancel-in-progress: false
 jobs:
   pubblica:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 75
     env:
       IG_TOKEN: ${{ secrets.IG_TOKEN }}
     steps:
@@ -26,6 +26,9 @@ jobs:
         run: |
           test -n "$IG_TOKEN" || { echo "Manca la chiave IG_TOKEN nelle impostazioni."; exit 1; }
           python3 pubblica.py controlla
+      - name: Aspetta l'orario
+        if: ${{ !inputs.solo_controllo && env.IG_TOKEN != '' }}
+        run: python3 pubblica.py aspetta
       - name: Prenota i post
         id: prenota
         if: ${{ !inputs.solo_controllo && env.IG_TOKEN != '' }}
@@ -41,7 +44,7 @@ jobs:
           fi
       - name: Pubblica
         if: steps.prenota.outcome == 'success'
-        run: python3 pubblica.py pubblica
+        run: COMMIT=$(git rev-parse HEAD) python3 pubblica.py pubblica
       - name: Salva l'esito
         if: always() && steps.prenota.outcome == 'success'
         run: |

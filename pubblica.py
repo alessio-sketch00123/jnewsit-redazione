@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Pubblica su Instagram i post in coda, al loro orario, con l'API ufficiale di Meta.
 
+python3 pubblica.py aspetta    aspetta l'orario del prossimo post, se manca meno di un'ora
 python3 pubblica.py prenota    segna "in corso" i post da pubblicare ora
 python3 pubblica.py pubblica   pubblica i post prenotati
 python3 pubblica.py controlla  verifica solo che il collegamento funzioni
@@ -12,6 +13,7 @@ import datetime as dt
 import json
 import os
 import pathlib
+import subprocess
 import sys
 import time
 import urllib.error
@@ -24,6 +26,7 @@ ACCOUNT = "jnewsit"
 RITARDO_MASSIMO = dt.timedelta(hours=3)   # oltre, la notizia è vecchia e non esce più
 MASSIMO_24_ORE = 25
 MASSIMO_PER_GIRO = 2
+ATTESA_MASSIMA = dt.timedelta(minutes=55)
 PAUSA = float(os.environ.get("IG_PAUSA", "10"))
 
 
@@ -102,6 +105,29 @@ def problema(p):
     return None
 
 
+def prossimo():
+    """L'orario del primo post che può ancora uscire, oppure None."""
+    if (QUI / "FERMA").exists():
+        return None
+    stato = leggi_stato()
+    coda = [json.loads(f.read_text(encoding="utf-8")) for f in (QUI / "coda").glob("*.json")]
+    orari = [dt.datetime.fromisoformat(p["quando"]) for p in coda if p["id"] not in stato and not problema(p)]
+    return min(orari, default=None)
+
+
+def aspetta():
+    # GitHub fa partire i giri in ritardo: chi arriva prima dell'orario aspetta qui.
+    # A ogni passo rilegge la coda, così valgono anche le modifiche e il file FERMA.
+    fine = adesso() + ATTESA_MASSIMA
+    while True:
+        quando = prossimo()
+        if quando is None or quando <= adesso() or quando > fine:
+            print("Prossimo post:", quando)
+            return
+        time.sleep(min(60, max(1, (quando - adesso()).total_seconds())))
+        subprocess.run(["git", "pull", "--quiet", "--rebase"], cwd=QUI, check=False)
+
+
 def prenota():
     if (QUI / "FERMA").exists():
         print("Pubblicazione ferma: c'è il file FERMA.")
@@ -143,7 +169,7 @@ def attendi(contenitore):
 
 
 def pubblica_uno(utente, p):
-    base = f"https://raw.githubusercontent.com/{os.environ['GITHUB_REPOSITORY']}/{os.environ['GITHUB_SHA']}/"
+    base = f"https://raw.githubusercontent.com/{os.environ['GITHUB_REPOSITORY']}/{os.environ.get('COMMIT') or os.environ['GITHUB_SHA']}/"
     if p.get("tipo") == "reel":
         contenitore = chiama("POST", f"{utente}/media", {
             "media_type": "REELS", "upload_type": "resumable", "caption": p["didascalia"], "share_to_feed": True,
@@ -197,7 +223,9 @@ def pubblica():
 
 if __name__ == "__main__":
     comando = sys.argv[1] if len(sys.argv) > 1 else ""
-    if comando == "prenota":
+    if comando == "aspetta":
+        aspetta()
+    elif comando == "prenota":
         prenota()
     elif comando == "pubblica":
         sys.exit(pubblica())
