@@ -1,0 +1,23 @@
+{
+ "id": "1231-1",
+ "quando": "2026-12-31T18:00:00+01:00",
+ "tipo": "post",
+ "immagini": [
+  "grafiche/1231-1a.jpg",
+  "grafiche/1231-1b.jpg",
+  "grafiche/1231-1c.jpg",
+  "grafiche/1231-1d.jpg"
+ ],
+ "didascalia": "64 punti nel 2026: la Juve è sesta nella classifica dell'anno solare. Davanti Inter, Como, Roma, Lazio e Milan.\n\nChe voto dai? Scrivilo da 1 a 10.\n\nFonte: Gianluca Di Marzio, 21 dicembre. Contate le partite di Serie A giocate nel 2026.\n\n#Juventus #SerieA #FinoAllaFine\n\nFoto: Maria Bobrova / Unsplash\nFoto: Ali Nuredini / Unsplash\nFoto: Connor Coyne / Unsplash\nFoto: Isaac Maffeis / Unsplash",
+ "fonti": [
+  [
+   "Gianluca Di Marzio, 21 dicembre",
+   "https://www.gianlucadimarzio.com/news-calcio/serie-a-classifica-solare-inter-prima-sorpresa-500999"
+  ],
+  [
+   "Sky Sport, 22 dicembre",
+   "https://sport.sky.it/calcio/serie-a/2026/12/22/classifica-serie-a-2026-anno-solare"
+  ]
+ ],
+ "approvazione": "automatica"
+}
