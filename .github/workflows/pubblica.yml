@@ -10,6 +10,7 @@ on:
         default: true
 permissions:
   contents: write
+  actions: write
 concurrency:
   group: ${{ inputs.solo_controllo && 'controllo' || 'pubblica' }}
   cancel-in-progress: false
@@ -53,4 +54,13 @@ jobs:
             git commit -m "Aggiorna lo stato dei post"
             git pull --rebase
             git push
+          fi
+      - name: Prepara il prossimo giro
+        if: steps.prenota.outcome == 'success'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git pull --rebase --quiet || true
+          if [ "$(python3 pubblica.py continua)" = "si" ]; then
+            gh workflow run pubblica.yml --ref main -f solo_controllo=false
           fi

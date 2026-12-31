@@ -128,6 +128,15 @@ def aspetta():
         subprocess.run(["git", "pull", "--quiet", "--rebase"], cwd=QUI, check=False)
 
 
+def continua():
+    # Vero se un'altra uscita cade entro la prossima attesa: il giro ne fa partire subito un altro.
+    quando = prossimo()
+    recenti = sum(v["stato"] in ("pubblicato", "in corso") and adesso() - dt.datetime.fromisoformat(v["quando"]) < dt.timedelta(days=1)
+                  for v in leggi_stato().values())
+    si = quando is not None and quando <= adesso() + ATTESA_MASSIMA and recenti < MASSIMO_24_ORE
+    print("si" if si else "no")
+
+
 def prenota():
     if (QUI / "FERMA").exists():
         print("Pubblicazione ferma: c'è il file FERMA.")
@@ -225,6 +234,8 @@ if __name__ == "__main__":
     comando = sys.argv[1] if len(sys.argv) > 1 else ""
     if comando == "aspetta":
         aspetta()
+    elif comando == "continua":
+        continua()
     elif comando == "prenota":
         prenota()
     elif comando == "pubblica":
