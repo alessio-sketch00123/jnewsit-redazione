@@ -1,0 +1,26 @@
+{
+ "id": "1231-2",
+ "quando": "2026-12-31T12:15:00+01:00",
+ "tipo": "post",
+ "immagini": [
+  "grafiche/1231-2a.jpg",
+  "grafiche/1231-2b.jpg",
+  "grafiche/1231-2c.jpg"
+ ],
+ "didascalia": "Yildiz-PSG: tre fonti, tre pezzi della storia.\n\nSportmediaset: offerta attesa a breve, prima mossa intorno agli 80 milioni.\nFabrizio Romano: nessuna proposta arrivata finora, la richiesta è 120 (per Sportmediaset almeno 100).\nTuttosport: al giocatore circa 6 milioni l'anno, meno di quanto prende oggi.\n\nSono indiscrezioni del 30 dicembre, niente di ufficiale.\n\nLo lasceresti partire? Scrivi SÌ o NO.\n\n#Juventus #Yildiz #PSG #Calciomercato\n\nFoto: Anna Hunko / Unsplash\nFoto: Markus Spiske / Unsplash\nFoto: mlsz.hu – Hungarian Football Federation, uso libero con attribuzione, modificata. https://commons.wikimedia.org/wiki/File:Kenan_Y%C4%B1ld%C4%B1z_in_the_international_match_(March_2025)_(cropped).jpg",
+ "fonti": [
+  [
+   "Sportmediaset",
+   "https://www.sportmediaset.mediaset.it/mercato/juventus/calciomercato-juventus-yildiz-psg-offerta-prezzo_120683666-202602k.shtml"
+  ],
+  [
+   "Fabrizio Romano",
+   "https://www.napolimagazine.com/calcio/articolo/mercato-romano-yildiz-il-psg-ha-parlato-con-l-entourage-ma-non-c-finora-la-proposta-alla-juventus-30-12-2026"
+  ],
+  [
+   "Tuttosport",
+   "https://www.tuttosport.com/news/calcio/serie-a/juventus/2026/12/30-153580905/yildiz-psg_non_basta_convincere_la_juve_il_retroscena_sulla_famiglia_e_le_richieste_del_10/"
+  ]
+ ],
+ "approvazione": "ok"
+}
