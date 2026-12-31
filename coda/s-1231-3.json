@@ -1,0 +1,20 @@
+{
+ "id": "s-1231-3",
+ "quando": "2026-12-31T13:00:00+01:00",
+ "tipo": "storia",
+ "immagini": [
+  "grafiche/s-1231-3.jpg"
+ ],
+ "didascalia": "",
+ "fonti": [
+  [
+   "Sky Sport, 30 dicembre",
+   "https://sport.sky.it/calcio/serie-a/2026/12/30/buffon-torna-a-scuola-ragioneria-intervista"
+  ],
+  [
+   "Tuttosport, 30 dicembre",
+   "https://www.tuttosport.com/news/calcio/serie-a/juventus/2026/12/30-153587525/buffon_a_nudo_sto_vivendo_un_delirio_di_notte_juve_e_calciopoli_c_era_una_cosa_da_dimostrare/"
+  ]
+ ],
+ "approvazione": "automatica"
+}

@@ -1,0 +1,24 @@
+{
+ "id": "s-1231-6a",
+ "quando": "2026-12-31T21:20:00+01:00",
+ "tipo": "storia",
+ "immagini": [
+  "grafiche/s-1231-6a.jpg"
+ ],
+ "didascalia": "",
+ "fonti": [
+  [
+   "Juventus.com",
+   "https://www.juventus.com/it/news/articoli/serie-a-juventus-napoli-la-partita-2526"
+  ],
+  [
+   "Juventus.com",
+   "https://www.juventus.com/it/news/articoli/serie-a-juventus-udinese-la-partita"
+  ],
+  [
+   "Sky Sport",
+   "https://sport.sky.it/calcio/squadre/juventus/calendario-risultati"
+  ]
+ ],
+ "approvazione": "automatica"
+}

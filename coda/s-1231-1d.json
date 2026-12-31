@@ -1,0 +1,20 @@
+{
+ "id": "s-1231-1d",
+ "quando": "2026-12-31T18:20:00+01:00",
+ "tipo": "storia",
+ "immagini": [
+  "grafiche/s-1231-1d.jpg"
+ ],
+ "didascalia": "",
+ "fonti": [
+  [
+   "Gianluca Di Marzio, 21 dicembre",
+   "https://www.gianlucadimarzio.com/news-calcio/serie-a-classifica-solare-inter-prima-sorpresa-500999"
+  ],
+  [
+   "Sky Sport, 22 dicembre",
+   "https://sport.sky.it/calcio/serie-a/2026/12/22/classifica-serie-a-2026-anno-solare"
+  ]
+ ],
+ "approvazione": "automatica"
+}

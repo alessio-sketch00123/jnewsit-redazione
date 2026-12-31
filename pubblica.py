@@ -24,7 +24,7 @@ API = os.environ.get("IG_API", "https://graph.facebook.com/v25.0")
 CARICA = os.environ.get("IG_CARICA", "https://rupload.facebook.com/ig-api-upload/v25.0")
 ACCOUNT = "jnewsit"
 RITARDO_MASSIMO = dt.timedelta(hours=3)   # oltre, la notizia è vecchia e non esce più
-MASSIMO_24_ORE = 25
+MASSIMO_24_ORE = 40
 MASSIMO_PER_GIRO = 2
 ATTESA_MASSIMA = dt.timedelta(minutes=55)
 PAUSA = float(os.environ.get("IG_PAUSA", "10"))

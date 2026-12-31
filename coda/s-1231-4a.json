@@ -1,0 +1,16 @@
+{
+ "id": "s-1231-4a",
+ "quando": "2026-12-31T16:50:00+01:00",
+ "tipo": "storia",
+ "immagini": [
+  "grafiche/s-1231-4a.jpg"
+ ],
+ "didascalia": "",
+ "fonti": [
+  [
+   "Lega Serie A",
+   "https://www.legaseriea.it/serie-a/news/il-riassunto-del-2026-da-malen-all-attacco-dell-inter"
+  ]
+ ],
+ "approvazione": "automatica"
+}
