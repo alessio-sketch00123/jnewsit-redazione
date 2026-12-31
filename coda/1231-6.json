@@ -1,0 +1,27 @@
+{
+ "id": "1231-6",
+ "quando": "2026-12-31T21:00:00+01:00",
+ "tipo": "post",
+ "immagini": [
+  "grafiche/1231-6a.jpg",
+  "grafiche/1231-6b.jpg",
+  "grafiche/1231-6c.jpg",
+  "grafiche/1231-6d.jpg"
+ ],
+ "didascalia": "Ultima sera del 2026: scegliamo insieme la partita più bella dell'anno.\n\n1. Juve-Napoli 3-0, 25 gennaio: David, Yildiz, Kostic\n2. Juve-Udinese 4-0, 6 dicembre: autogol di Kabasele, Woltemade, Alajbegovic, Boga\n3. Roma-Juve 0-3, 19 dicembre: Kolo Muani, Woltemade, Conceição\n\nScrivi 1, 2 o 3.\n\nFonti: Juventus.com e Sky Sport.\n\n#Juventus #SerieA #FinoAllaFine\n\nFoto: Isaac Maffeis / Unsplash\nFoto: Bryan Berlin / WikiPortraits, CC BY-SA 4.0, modificata. https://commons.wikimedia.org/wiki/File:Jonathan_David_Canada_v_Qatar_18_June_2026-242_(cropped).jpg\nFoto: Bryan Berlin / WikiPortraits, CC BY-SA 4.0, modificata. https://commons.wikimedia.org/wiki/File:Nick_Woltemade_Ecuador_v_Germany_25_June_2026-069.jpg\nFoto: Bryan Berlin / WikiPortraits, CC BY-SA 4.0, modificata. https://commons.wikimedia.org/wiki/File:Francisco_Conceicao_Croatia_v_Portugal_2_July_2026-256.jpg",
+ "fonti": [
+  [
+   "Juventus.com",
+   "https://www.juventus.com/it/news/articoli/serie-a-juventus-napoli-la-partita-2526"
+  ],
+  [
+   "Juventus.com",
+   "https://www.juventus.com/it/news/articoli/serie-a-juventus-udinese-la-partita"
+  ],
+  [
+   "Sky Sport",
+   "https://sport.sky.it/calcio/squadre/juventus/calendario-risultati"
+  ]
+ ],
+ "approvazione": "automatica"
+}

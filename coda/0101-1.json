@@ -1,0 +1,16 @@
+{
+ "id": "0101-1",
+ "quando": "2027-01-01T00:00:00+01:00",
+ "tipo": "post",
+ "immagini": [
+  "grafiche/0101-1.jpg"
+ ],
+ "didascalia": "Buon 2027, bianconeri! Si ricomincia domenica 3 gennaio alle 20:45, a Bologna.\n\nCosa chiedi alla Juve per il 2027? Scrivi una parola.\n\n#Juventus #Buon2027 #FinoAllaFine\n\nFoto: Lei Hwang / Unsplash",
+ "fonti": [
+  [
+   "Lega Serie A, calendario",
+   "https://www.legaseriea.it/serie-a/match/bfeee5e5facf42b496bcd9ce386d869d/bologna-vs-juventus"
+  ]
+ ],
+ "approvazione": "automatica"
+}
