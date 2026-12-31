@@ -1,0 +1,24 @@
+{
+ "id": "s-1231-2a",
+ "quando": "2026-12-31T12:40:00+01:00",
+ "tipo": "storia",
+ "immagini": [
+  "grafiche/s-1231-2a.jpg"
+ ],
+ "didascalia": "",
+ "fonti": [
+  [
+   "Sportmediaset",
+   "https://www.sportmediaset.mediaset.it/mercato/juventus/calciomercato-juventus-yildiz-psg-offerta-prezzo_120683666-202602k.shtml"
+  ],
+  [
+   "Fabrizio Romano",
+   "https://www.napolimagazine.com/calcio/articolo/mercato-romano-yildiz-il-psg-ha-parlato-con-l-entourage-ma-non-c-finora-la-proposta-alla-juventus-30-12-2026"
+  ],
+  [
+   "Tuttosport",
+   "https://www.tuttosport.com/news/calcio/serie-a/juventus/2026/12/30-153580905/yildiz-psg_non_basta_convincere_la_juve_il_retroscena_sulla_famiglia_e_le_richieste_del_10/"
+  ]
+ ],
+ "approvazione": "ok"
+}
