@@ -1,0 +1,23 @@
+{
+ "id": "0101-5",
+ "quando": "2027-01-01T20:00:00+01:00",
+ "tipo": "post",
+ "immagini": [
+  "grafiche/0101-5a.jpg",
+  "grafiche/0101-5b.jpg",
+  "grafiche/0101-5c.jpg",
+  "grafiche/0101-5d.jpg"
+ ],
+ "didascalia": "Il Bologna non ci batte in Serie A da 28 partite: 19 vittorie nostre e 9 pareggi.\n\nSolo con l'Atalanta abbiamo fatto meglio: 32 di fila, tra il 2001 e il 2020. E in 27 di quelle 28 abbiamo segnato.\n\nMandalo a un amico che tifa Bologna. Domenica arriviamo a 29? Scrivi SÌ o NO.\n\nFonti: Juventus.com e Lega Serie A.\n\n#Juventus #BolognaJuve #SerieA #FinoAllaFine\n\nFoto: Vincenzo.togni, CC BY-SA 4.0, modificata. https://commons.wikimedia.org/wiki/File:The_Stadio_Renato_Dall%E2%80%98Ara_during_a_Serie_A_match_between_Bologna_FC_and_UC_Sampdoria.jpg\nFoto: Chaos Soccer Gear / Unsplash\nFoto: Lesly Juarez / Unsplash\nFoto: Paul McWilliam / Unsplash",
+ "fonti": [
+  [
+   "Juventus.com",
+   "https://www.juventus.com/it/news/articoli/serie-a-i-precedenti-di-bologna-juventus-x8757"
+  ],
+  [
+   "Lega Serie A",
+   "https://www.legaseriea.it/serie-a/news/bologna-juventus-chiude-la-17a-giornata"
+  ]
+ ],
+ "approvazione": "automatica"
+}

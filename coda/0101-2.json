@@ -1,0 +1,16 @@
+{
+ "id": "0101-2",
+ "quando": "2027-01-01T10:30:00+01:00",
+ "tipo": "post",
+ "immagini": [
+  "grafiche/0101-2.jpg"
+ ],
+ "didascalia": "L'ultima volta che la Juve ha perso la prima partita dell'anno era il 6 gennaio 2013: Juve-Sampdoria 1-2.\n\nDa allora 13 esordi: 9 vittorie e 4 pareggi. Domenica tocca al Bologna.\n\nVittoria o pareggio? Scrivi V o P.\n\nFonte: Lega Serie A.\n\n#Juventus #BolognaJuve #SerieA\n\nFoto: Lalla Omhani Arezki / Unsplash",
+ "fonti": [
+  [
+   "Lega Serie A",
+   "https://www.legaseriea.it/serie-a/news/bologna-juventus-chiude-la-17a-giornata"
+  ]
+ ],
+ "approvazione": "automatica"
+}

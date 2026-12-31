@@ -1,0 +1,23 @@
+{
+ "id": "0101-6",
+ "quando": "2027-01-01T21:30:00+01:00",
+ "tipo": "post",
+ "immagini": [
+  "grafiche/0101-6a.jpg",
+  "grafiche/0101-6b.jpg",
+  "grafiche/0101-6c.jpg",
+  "grafiche/0101-6d.jpg"
+ ],
+ "didascalia": "Bologna, Torino, Inter: tre partite in otto giorni e nove punti in palio.\n\n3/1, 20:45: Bologna-Juve\n6/1, 12:30: Juve-Torino\n10/1, 20:45: Inter-Juve\n\nQuanti ne facciamo? Scrivi un numero da 0 a 9.\n\nFonte: Lega Serie A.\n\n#Juventus #SerieA #DerbyDellaMole #InterJuve\n\nFoto: Bryan Berlin, CC BY-SA 4.0, modificata. https://commons.wikimedia.org/wiki/File:Weston_McKennie_USMNT_v_Belgium_Mar_28_2026-68_(cropped).jpg\nFoto: Marychris Lajom / Unsplash\nFoto: Federico Rizzarelli / Unsplash\nFoto: Ali Nuredini / Unsplash",
+ "fonti": [
+  [
+   "Lega Serie A",
+   "https://www.legaseriea.it/serie-a/match/bfeee5e5facf42b496bcd9ce386d869d/bologna-vs-juventus"
+  ],
+  [
+   "Sky Sport, calendario",
+   "https://sport.sky.it/calcio/squadre/juventus/calendario-risultati"
+  ]
+ ],
+ "approvazione": "automatica"
+}

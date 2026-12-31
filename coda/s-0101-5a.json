@@ -1,0 +1,20 @@
+{
+ "id": "s-0101-5a",
+ "quando": "2027-01-01T20:20:00+01:00",
+ "tipo": "storia",
+ "immagini": [
+  "grafiche/s-0101-5a.jpg"
+ ],
+ "didascalia": "",
+ "fonti": [
+  [
+   "Juventus.com",
+   "https://www.juventus.com/it/news/articoli/serie-a-i-precedenti-di-bologna-juventus-x8757"
+  ],
+  [
+   "Lega Serie A",
+   "https://www.legaseriea.it/serie-a/news/bologna-juventus-chiude-la-17a-giornata"
+  ]
+ ],
+ "approvazione": "automatica"
+}
