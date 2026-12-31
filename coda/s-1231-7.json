@@ -1,0 +1,20 @@
+{
+ "id": "s-1231-7",
+ "quando": "2026-12-31T19:50:00+01:00",
+ "tipo": "storia",
+ "immagini": [
+  "grafiche/s-1231-7.jpg"
+ ],
+ "didascalia": "",
+ "fonti": [
+  [
+   "Tuttosport, 30 dicembre",
+   "https://www.tuttosport.com/news/calcio/serie-a/juventus/2026/12/30-153579420/calciomercato_juve_lordine_vendere_i_quattro_bianconeri_in_bilico_e_il_piano_per_fare_cassa/"
+  ],
+  [
+   "Sky Sport, 29 dicembre",
+   "https://sport.sky.it/calciomercato/2026/12/29/juventus-kelly-calciomercato-news"
+  ]
+ ],
+ "approvazione": "ok"
+}
