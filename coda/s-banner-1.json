@@ -1,0 +1,16 @@
+{
+ "id": "s-banner-1",
+ "quando": "2027-01-01T12:30:00+01:00",
+ "tipo": "storia",
+ "immagini": [
+  "grafiche/s-banner-1.jpg"
+ ],
+ "didascalia": "",
+ "fonti": [
+  [
+   "JNewsIT, presentazione della pagina",
+   ""
+  ]
+ ],
+ "approvazione": "ok"
+}
