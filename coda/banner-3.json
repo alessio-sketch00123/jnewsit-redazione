@@ -1,0 +1,16 @@
+{
+ "id": "banner-3",
+ "quando": "2027-01-01T12:00:00+01:00",
+ "tipo": "post",
+ "immagini": [
+  "grafiche/banner-3.jpg"
+ ],
+ "didascalia": "Notizie, mercato, numeri e partite: tutta la Juve in una pagina.\n\nSegui @jnewsit per non perderti la prossima.\n\n#Juventus #SerieA #FinoAllaFine\n\nFoto: Isaac Maffeis / Unsplash",
+ "fonti": [
+  [
+   "JNewsIT, presentazione della pagina",
+   ""
+  ]
+ ],
+ "approvazione": "ok"
+}

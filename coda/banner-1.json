@@ -1,0 +1,16 @@
+{
+ "id": "banner-1",
+ "quando": "2027-01-01T12:02:00+01:00",
+ "tipo": "post",
+ "immagini": [
+  "grafiche/banner-1.jpg"
+ ],
+ "didascalia": "Siamo JNewsIT: la Juventus, ogni giorno. Una pagina indipendente, non collegata al club.\n\nDa quanto tifi Juve?\n\n#Juventus #Bianconeri #FinoAllaFine\n\nFoto: Isaac Maffeis / Unsplash",
+ "fonti": [
+  [
+   "JNewsIT, presentazione della pagina",
+   ""
+  ]
+ ],
+ "approvazione": "ok"
+}

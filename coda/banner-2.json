@@ -1,0 +1,16 @@
+{
+ "id": "banner-2",
+ "quando": "2027-01-01T12:01:00+01:00",
+ "tipo": "post",
+ "immagini": [
+  "grafiche/banner-2.jpg"
+ ],
+ "didascalia": "Ufficiale: lo dice il club o il diretto interessato.\nConfermata: la danno due testate diverse, ognuna con le sue informazioni.\nIndiscrezione: per ora la dà una sola testata affidabile.\n\nCosì sai quanto credere a ogni voce di mercato.\n\n#Juventus #Calciomercato #JuveNews\n\nFoto: Isaac Maffeis / Unsplash",
+ "fonti": [
+  [
+   "JNewsIT, presentazione della pagina",
+   ""
+  ]
+ ],
+ "approvazione": "ok"
+}
