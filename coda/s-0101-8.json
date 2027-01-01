@@ -1,0 +1,24 @@
+{
+ "id": "s-0101-8",
+ "quando": "2027-01-01T20:05:00+01:00",
+ "tipo": "storia",
+ "immagini": [
+  "grafiche/s-0101-8.jpg"
+ ],
+ "didascalia": "",
+ "fonti": [
+  [
+   "JuventusNews24, 31 dicembre",
+   "https://www.juventusnews24.com/vlahovic-besiktas-numeri-statistiche-rimpianto-juventus-calciomercato/"
+  ],
+  [
+   "FotMob",
+   "https://www.fotmob.com/leagues/71/stats/season/1000000512/players/goals/team/10188/besiktas"
+  ],
+  [
+   "Corriere dello Sport, 21 dicembre",
+   "https://www.corrieredellosport.it/news/calcio/serie-a/juve/2026/12/21-153456007/woltemade_e_kolo_muani_insieme_i_numeri_dicono_che_la_coppia_d_attacco_adesso_funziona/"
+  ]
+ ],
+ "approvazione": "automatica"
+}
