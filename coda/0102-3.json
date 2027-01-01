@@ -1,0 +1,20 @@
+{
+ "id": "0102-3",
+ "quando": "2027-01-02T12:45:00+01:00",
+ "tipo": "post",
+ "immagini": [
+  "grafiche/0102-3.jpg"
+ ],
+ "didascalia": "Juve 27 punti, Bologna 25. Se domani perdiamo, il Bologna ci passa davanti. Se vinciamo, andiamo a 30 e ci riavviciniamo al quarto posto, che oggi è a 33.\n\nFinisce 1, X o 2?\n\nFonti: classifica del Corriere dello Sport e Lega Serie A.\n\n#Juventus #BolognaJuve #SerieA\n\nFoto: Max Nayman / Unsplash",
+ "fonti": [
+  [
+   "Corriere dello Sport, classifica",
+   "https://www.corrieredellosport.it/live/classifica-serie-a"
+  ],
+  [
+   "Lega Serie A",
+   "https://www.legaseriea.it/serie-a/news/bologna-juventus-chiude-la-17a-giornata"
+  ]
+ ],
+ "approvazione": "automatica"
+}

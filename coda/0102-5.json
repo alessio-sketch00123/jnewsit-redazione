@@ -1,0 +1,16 @@
+{
+ "id": "0102-5",
+ "quando": "2027-01-02T19:45:00+01:00",
+ "tipo": "post",
+ "immagini": [
+  "grafiche/0102-5.jpg"
+ ],
+ "didascalia": "Domani alle 20:45 si gioca Bologna-Juve. Scrivi il tuo risultato esatto prima del fischio d'inizio.\n\nVale anche se non sei ottimista.\n\nFonte: Lega Serie A per data e orario.\n\n#Juventus #BolognaJuve #SerieA\n\nFoto: Wojciech Wyszkowski / Unsplash",
+ "fonti": [
+  [
+   "Lega Serie A",
+   "https://www.legaseriea.it/serie-a/news/bologna-juventus-chiude-la-17a-giornata"
+  ]
+ ],
+ "approvazione": "automatica"
+}

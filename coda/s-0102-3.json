@@ -1,0 +1,20 @@
+{
+ "id": "s-0102-3",
+ "quando": "2027-01-02T13:05:00+01:00",
+ "tipo": "storia",
+ "immagini": [
+  "grafiche/s-0102-3.jpg"
+ ],
+ "didascalia": "",
+ "fonti": [
+  [
+   "Corriere dello Sport, classifica",
+   "https://www.corrieredellosport.it/live/classifica-serie-a"
+  ],
+  [
+   "Lega Serie A",
+   "https://www.legaseriea.it/serie-a/news/bologna-juventus-chiude-la-17a-giornata"
+  ]
+ ],
+ "approvazione": "automatica"
+}

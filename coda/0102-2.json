@@ -1,0 +1,16 @@
+{
+ "id": "0102-2",
+ "quando": "2027-01-02T11:15:00+01:00",
+ "tipo": "post",
+ "immagini": [
+  "grafiche/0102-2.jpg"
+ ],
+ "didascalia": "In Serie A nessuno concede meno tiri della Juve: 9,8 a partita. E nessuno ha chiuso più gare senza subire gol: 8 su 16.\n\nChi è il migliore dietro quest'anno: Bremer o Vicario? Scrivi B o V.\n\nFonte: Lega Serie A.\n\n#Juventus #SerieA #Bremer #Vicario\n\nFoto: Andy Hall / Unsplash",
+ "fonti": [
+  [
+   "Lega Serie A",
+   "https://www.legaseriea.it/serie-a/news/bologna-juventus-chiude-la-17a-giornata"
+  ]
+ ],
+ "approvazione": "automatica"
+}

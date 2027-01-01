@@ -1,0 +1,28 @@
+{
+ "id": "s-0102-6a",
+ "quando": "2027-01-02T21:20:00+01:00",
+ "tipo": "storia",
+ "immagini": [
+  "grafiche/s-0102-6a.jpg"
+ ],
+ "didascalia": "",
+ "fonti": [
+  [
+   "Juventus.com, Hall of Fame",
+   "https://www.juventus.com/it/hall-of-fame"
+  ],
+  [
+   "Juventus.com, votazione",
+   "https://www.juventus.com/it/news/articoli/juventus-hall-of-fame-scegli-le-prossime-cinque-leggende-bianconere"
+  ],
+  [
+   "Juventus.com, Pirlo",
+   "https://www.juventus.com/it/news/articoli/grazie-maestro"
+  ],
+  [
+   "Juventus.com, Trezeguet",
+   "https://www.juventus.com/it/news/articoli/auguri-trezegol"
+  ]
+ ],
+ "approvazione": "automatica"
+}

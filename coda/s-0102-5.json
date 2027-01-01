@@ -1,0 +1,16 @@
+{
+ "id": "s-0102-5",
+ "quando": "2027-01-02T20:05:00+01:00",
+ "tipo": "storia",
+ "immagini": [
+  "grafiche/s-0102-5.jpg"
+ ],
+ "didascalia": "",
+ "fonti": [
+  [
+   "Lega Serie A",
+   "https://www.legaseriea.it/serie-a/news/bologna-juventus-chiude-la-17a-giornata"
+  ]
+ ],
+ "approvazione": "automatica"
+}

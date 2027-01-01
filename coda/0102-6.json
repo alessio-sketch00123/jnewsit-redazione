@@ -1,0 +1,30 @@
+{
+ "id": "0102-6",
+ "quando": "2027-01-02T21:00:00+01:00",
+ "tipo": "post",
+ "immagini": [
+  "grafiche/0102-6a.jpg",
+  "grafiche/0102-6b.jpg",
+  "grafiche/0102-6c.jpg"
+ ],
+ "didascalia": "Nella Hall of Fame della Juve ci sono Del Piero, Platini e Trezeguet. Pirlo no, e nemmeno Camoranesi.\n\nI primi cinquanta nomi li ha scelti il club con criteri numerici. I prossimi cinque, uno per epoca, li scelgono i tifosi: si vota fino al 10 gennaio su Juventus.com, tra chi ha smesso di giocare.\n\nTu chi fai entrare per primo?\n\nSegui @jnewsit: il 10 gennaio chiude il voto, poi ti diciamo chi è entrato.\n\nFonte: Juventus.com.\n\n#Juventus #HallOfFame #Pirlo #Trezeguet\n\nFoto: Bltracy, CC BY-SA 3.0, modificata. https://commons.wikimedia.org/wiki/File:Andrea_Pirlo_in_Juventus.jpg\nFoto: Biser Todorov, CC BY-SA 4.0, modificata. https://commons.wikimedia.org/wiki/File:Camoranesi_2016.jpg\nFoto: Prugna / Wikimedia, CC BY-SA 4.0, modificata. https://commons.wikimedia.org/wiki/File:David_Trezeguet,_2018.jpg",
+ "fonti": [
+  [
+   "Juventus.com, Hall of Fame",
+   "https://www.juventus.com/it/hall-of-fame"
+  ],
+  [
+   "Juventus.com, votazione",
+   "https://www.juventus.com/it/news/articoli/juventus-hall-of-fame-scegli-le-prossime-cinque-leggende-bianconere"
+  ],
+  [
+   "Juventus.com, Pirlo",
+   "https://www.juventus.com/it/news/articoli/grazie-maestro"
+  ],
+  [
+   "Juventus.com, Trezeguet",
+   "https://www.juventus.com/it/news/articoli/auguri-trezegol"
+  ]
+ ],
+ "approvazione": "automatica"
+}
