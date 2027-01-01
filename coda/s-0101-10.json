@@ -1,0 +1,16 @@
+{
+ "id": "s-0101-10",
+ "quando": "2027-01-01T14:40:00+01:00",
+ "tipo": "storia",
+ "immagini": [
+  "grafiche/s-0101-10.jpg"
+ ],
+ "didascalia": "",
+ "fonti": [
+  [
+   "Juventus.com, 1 gennaio",
+   "https://www.juventus.com/it/news/articoli/juventus-museum-stadium-tour-un-2026-da-record"
+  ]
+ ],
+ "approvazione": "automatica"
+}
