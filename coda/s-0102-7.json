@@ -1,0 +1,20 @@
+{
+ "id": "s-0102-7",
+ "quando": "2027-01-02T13:20:00+01:00",
+ "tipo": "storia",
+ "immagini": [
+  "grafiche/s-0102-7.jpg"
+ ],
+ "didascalia": "",
+ "fonti": [
+  [
+   "SpazioJ, 31 dicembre",
+   "https://www.spazioj.it/2026/12/31/lucumi-juventus-ritorno-dall-ara-bologna-bonini/"
+  ],
+  [
+   "TuttoJuve",
+   "https://www.tuttojuve.com/approfondimenti/juventus-lucumi-prova-bologna-ara-riscatto-dimostrare-19-5-spesi-806130"
+  ]
+ ],
+ "approvazione": "automatica"
+}
