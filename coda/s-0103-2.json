@@ -1,0 +1,24 @@
+{
+ "id": "s-0103-2",
+ "quando": "2027-01-03T12:50:00+01:00",
+ "tipo": "storia",
+ "immagini": [
+  "grafiche/s-0103-2.jpg"
+ ],
+ "didascalia": "",
+ "fonti": [
+  [
+   "Juventus.com, 22 giugno 2020",
+   "https://www.juventus.com/it/news/articoli/cr7-e-dybala-2-0-al-bologna"
+  ],
+  [
+   "Juventus.com, Bologna-Juventus in cinque momenti",
+   "https://www.juventus.com/it/news/articoli/five-moments-bologna-juventus"
+  ],
+  [
+   "Eurosport",
+   "https://www.eurosport.com/football/serie-a/2019-2020/cristiano-ronaldo-scores-penalty-as-juventus-go-four-points-clear-in-serie-a_sto7783843/story.shtml"
+  ]
+ ],
+ "approvazione": "automatica"
+}

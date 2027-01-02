@@ -1,0 +1,20 @@
+{
+ "id": "s-0103-1",
+ "quando": "2027-01-03T09:50:00+01:00",
+ "tipo": "storia",
+ "immagini": [
+  "grafiche/s-0103-1.jpg"
+ ],
+ "didascalia": "",
+ "fonti": [
+  [
+   "Juventus.com",
+   "https://www.juventus.com/it/news/articoli/next-gen-novara-juventus-la-partita"
+  ],
+  [
+   "Tuttosport, 2 gennaio",
+   "https://www.tuttosport.com/news/calcio/serie-a/juventus/2027/01/02-153622622/diretta_juve_next_gen_a_novara_formazioni_e_risultato_in_tempo_reale/"
+  ]
+ ],
+ "approvazione": "automatica"
+}

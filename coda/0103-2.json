@@ -1,0 +1,24 @@
+{
+ "id": "0103-2",
+ "quando": "2027-01-03T12:30:00+01:00",
+ "tipo": "post",
+ "immagini": [
+  "grafiche/0103-2.jpg"
+ ],
+ "didascalia": "22 giugno 2020, Bologna-Juve: la prima partita di campionato dopo la lunga sosta per il lockdown. Ronaldo segna su rigore, Dybala fa il 2-0.\n\nDa lì arrivarono quattro vittorie di fila, decisive per lo scudetto. Stasera alle 20:45 si torna al Dall'Ara.\n\nPiù forte alla Juve: Ronaldo o Dybala?\n\nFonti: Juventus.com ed Eurosport.\n\n#Juventus #CR7 #Dybala #BolognaJuve\n\nFoto: Anton Zaitsev / soccer.ru, CC BY-SA 3.0, modificata. https://commons.wikimedia.org/wiki/File:Cristiano-ronaldo-juventus-2019_(cropped).jpg",
+ "fonti": [
+  [
+   "Juventus.com, 22 giugno 2020",
+   "https://www.juventus.com/it/news/articoli/cr7-e-dybala-2-0-al-bologna"
+  ],
+  [
+   "Juventus.com, Bologna-Juventus in cinque momenti",
+   "https://www.juventus.com/it/news/articoli/five-moments-bologna-juventus"
+  ],
+  [
+   "Eurosport",
+   "https://www.eurosport.com/football/serie-a/2019-2020/cristiano-ronaldo-scores-penalty-as-juventus-go-four-points-clear-in-serie-a_sto7783843/story.shtml"
+  ]
+ ],
+ "approvazione": "automatica"
+}

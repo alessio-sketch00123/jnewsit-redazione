@@ -1,0 +1,20 @@
+{
+ "id": "0102-11",
+ "quando": "2027-01-02T22:15:00+01:00",
+ "tipo": "post",
+ "immagini": [
+  "grafiche/0102-11.jpg"
+ ],
+ "didascalia": "Ignazio Abate, allenatore del Torino, è stato espulso per proteste nel finale del primo tempo contro il Venezia. Mercoledì salta il derby con la Juve e lo guarda dalla tribuna dello Stadium. Sarebbe stato il suo primo.\n\nIl Torino ha vinto 2-1 con un gol di Che Adams all'86' ed è a 22 punti.\n\nIl derby si gioca il 6 gennaio alle 12:30. Lo vinciamo? Scrivi SÌ o NO.\n\nFonti: ANSA e Corriere dello Sport.\n\n#Juventus #JuveToro #Derby\n\nFoto: Federico Rizzarelli / Unsplash",
+ "fonti": [
+  [
+   "ANSA, 2 gennaio",
+   "https://www.ansa.it/sito/notizie/sport/calcio/2027/01/02/abate-espulso-per-proteste-saltera-il-derby-con-la-juve_c7528557-f510-43d4-a2e2-9bcfc9a2249c.html"
+  ],
+  [
+   "Corriere dello Sport, 2 gennaio",
+   "https://www.corrieredellosport.it/news/calcio/serie-a/torino/2027/01/02-153634809/adams_fa_felice_il_torino_venezia_ko_2-1_abate_espulso_niente_derby_con_la_juve"
+  ]
+ ],
+ "approvazione": "automatica"
+}
