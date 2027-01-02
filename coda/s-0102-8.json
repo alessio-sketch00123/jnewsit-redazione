@@ -1,0 +1,24 @@
+{
+ "id": "s-0102-8",
+ "quando": "2027-01-02T16:05:00+01:00",
+ "tipo": "storia",
+ "immagini": [
+  "grafiche/s-0102-8.jpg"
+ ],
+ "didascalia": "",
+ "fonti": [
+  [
+   "La Gazzetta dello Sport, citata da TuttoJuve il 2 gennaio",
+   "https://www.tuttojuve.com/calciomercato/juventus-psg-passa-attacco-yildiz-campos-chiama-carnevali-806492"
+  ],
+  [
+   "La Stampa, citata da Mondo Bianconero il 2 gennaio",
+   "https://mondobianconero.com/rassegna-stampa-la-stampa-rivela-lofferta-del-psg-per-yildiz-e-la-richiesta-bianconera/"
+  ],
+  [
+   "Corriere dello Sport, 2 gennaio",
+   "https://www.corrieredellosport.it/news/calcio/calcio-mercato/juventus/2027/01/02-153619940/il_psg_si_tiene_basso_la_juve_chiede_la_tripla_cifra_perch_per_yildiz_non_basta_unofferta_verbale_e_sullo_stipendio"
+  ]
+ ],
+ "approvazione": "ok"
+}
