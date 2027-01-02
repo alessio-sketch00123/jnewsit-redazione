@@ -1,0 +1,28 @@
+{
+ "id": "s-0102-10",
+ "quando": "2027-01-02T19:30:00+01:00",
+ "tipo": "storia",
+ "immagini": [
+  "grafiche/s-0102-10.jpg"
+ ],
+ "didascalia": "",
+ "fonti": [
+  [
+   "Corriere dello Sport, conferenza del 2 gennaio",
+   "https://www.corrieredellosport.it/news/calcio/serie-a/juve/2027/01/02-153632435/spalletti_durissimo_su_yildiz_sono_i_vostri_botti_di_capodanno_per_fare_rumore_e_poi_serve_che_qualcuno_te_lo_chieda_/"
+  ],
+  [
+   "Goal, parole di Spalletti",
+   "https://www.goal.com/it/notizie/yildiz-puo-andare-al-psg-cosa-ha-detto-spalletti-prima-di-bologna-juventus-le-parole-dell-allenatore-bianconero-sul-futuro-del-turco/bltf94831725646ae6f"
+  ],
+  [
+   "JuventusNews24, conferenza integrale",
+   "https://www.juventusnews24.com/conferenza-stampa-spalletti-pre-bologna-juve-live-parole-vigilia-serie-a-2026-27/"
+  ],
+  [
+   "ANSA, 2 gennaio",
+   "https://www.ansa.it/sito/notizie/sport/calcio/2027/01/02/juve-spalletti-yildiz-lo-vorrebbero-tutti-nessuno-lha-chiesto_291a40dc-7c3a-41eb-b618-24f4122d47fb.html"
+  ]
+ ],
+ "approvazione": "automatica"
+}
