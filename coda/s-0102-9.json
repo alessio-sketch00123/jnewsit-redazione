@@ -1,0 +1,20 @@
+{
+ "id": "s-0102-9",
+ "quando": "2027-01-02T17:10:00+01:00",
+ "tipo": "storia",
+ "immagini": [
+  "grafiche/s-0102-9.jpg"
+ ],
+ "didascalia": "",
+ "fonti": [
+  [
+   "Tuttosport, intervista ad Arturo Vidal, 2 gennaio",
+   "https://www.tuttosport.com/news/calcio/serie-a/juventus/2027/01/02-153620594/vidal_esclusivo_juve_a_memoria_per_reggere_lurto_torno_da_allenatore_e_vi_svelo_chi_prenderei/"
+  ],
+  [
+   "JuventusNews24, testo dell'intervista",
+   "https://www.juventusnews24.com/vidal-parole-intervista-tuttosport-ultime-notizie-juve/"
+  ]
+ ],
+ "approvazione": "automatica"
+}
