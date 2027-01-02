@@ -198,8 +198,17 @@ def pubblica_uno(utente, p):
         for f in figli:
             attendi(f)
         dati = {"media_type": "CAROUSEL", "children": ",".join(figli), "caption": p["didascalia"]}
-    contenitore = chiama("POST", f"{utente}/media", dati)["id"]
-    attendi(contenitore)
+    invitati = p.get("collaboratori") if p.get("tipo") != "storia" else None
+    try:
+        contenitore = chiama("POST", f"{utente}/media", {**dati, "collaborators": invitati} if invitati else dati)["id"]
+        attendi(contenitore)
+    except RuntimeError as err:
+        if not invitati:
+            raise
+        # L'invito non deve mai bloccare il post: si riprova una volta senza.
+        print(p["id"], "invito non riuscito, esce senza:", err)
+        contenitore = chiama("POST", f"{utente}/media", dati)["id"]
+        attendi(contenitore)
     return chiama("POST", f"{utente}/media_publish", {"creation_id": contenitore})["id"]
 
 
